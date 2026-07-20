@@ -24,6 +24,7 @@ public class PagoServiceImpl implements IPagoService {
 
     @Override
     public PagoResponseDTO procesarPago(Long multaId) {
+
         Multa multa = multaRepository.findById(multaId)
                 .orElseThrow(() -> new MultaNotFoundException(multaId));
 
@@ -50,6 +51,8 @@ public class PagoServiceImpl implements IPagoService {
         multaRepository.save(multa);
 
         return mapToResponse(pago);
+
+
     }
 
     @Override
